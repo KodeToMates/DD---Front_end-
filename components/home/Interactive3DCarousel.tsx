@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowRight, TrendingUp, Play } from 'lucide-react';
 import {
@@ -25,6 +26,8 @@ interface CarouselItem {
   id: string;
   title: string;
   subtitle: string;
+  image: string;
+  imageAlt: string;
   icon: React.ReactNode;
   iconBg: string;
   tools: { name: string; logo: React.ReactNode }[];
@@ -39,6 +42,8 @@ const carouselItems: CarouselItem[] = [
     id: 'manufacturing',
     title: 'Manufacturing & Industrial',
     subtitle: 'Plant Floor OEE & Real-Time Scrap Control',
+    image: '/industries/manufacturing.jpg',
+    imageAlt: 'Automated manufacturing plant floor with live OEE and machine utilization analytics dashboard',
     icon: <ManufacturingIndustryIcon className="w-6 h-6" />,
     iconBg: 'bg-[#FFF7ED] border-[#FFEDD5]',
     tools: [
@@ -58,6 +63,8 @@ const carouselItems: CarouselItem[] = [
     id: 'finance',
     title: 'Finance & Banking / NBFC',
     subtitle: 'Automated 10,000+ Multi-Bank Loan Reconciliation',
+    image: '/industries/finance.jpg',
+    imageAlt: 'Executive financial control desk displaying live cash-flow curves and reconciliation matrix analytics',
     icon: <FinanceIndustryIcon className="w-6 h-6" />,
     iconBg: 'bg-[#F0FDF4] border-[#DCFCE7]',
     tools: [
@@ -77,6 +84,8 @@ const carouselItems: CarouselItem[] = [
     id: 'healthcare',
     title: 'Healthcare & Hospital Chains',
     subtitle: 'Bed Occupancy & TPA Insurance Claim Velocity',
+    image: '/industries/healthcare.jpg',
+    imageAlt: 'Clinical hospital command center screen showing live bed occupancy, patient flow, and claim settlement analytics',
     icon: <HealthcareIndustryIcon className="w-6 h-6" />,
     iconBg: 'bg-[#FFF1F2] border-[#FFE4E6]',
     tools: [
@@ -96,6 +105,8 @@ const carouselItems: CarouselItem[] = [
     id: 'logistics',
     title: 'Logistics & Supply Chain',
     subtitle: 'Fleet Turnaround Time & FASTag Fuel Audit',
+    image: '/industries/logistics.jpg',
+    imageAlt: 'Freight dispatch command center overlooking loading dock with live GPS telemetry and fleet utilization dashboards',
     icon: <LogisticsIndustryIcon className="w-6 h-6" />,
     iconBg: 'bg-[#F0F9FF] border-[#BAE6FD]',
     tools: [
@@ -115,6 +126,8 @@ const carouselItems: CarouselItem[] = [
     id: 'retail',
     title: 'Retail & Multi-Store Commerce',
     subtitle: '35-Store Inventory Aging & Store Sales MIS',
+    image: '/industries/retail.jpg',
+    imageAlt: 'Omnichannel retail studio displaying live store sales, inventory turnover, and margin analytics dashboards',
     icon: <RetailIndustryIcon className="w-6 h-6" />,
     iconBg: 'bg-[#FAF5FF] border-[#F3E8FF]',
     tools: [
@@ -239,55 +252,69 @@ export default function Interactive3DCarousel() {
                       transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                       onMouseEnter={() => setIsHovered(true)}
                       onMouseLeave={() => setIsHovered(false)}
-                      className="rounded-3xl bg-white border border-[#BAE6FD] p-8 sm:p-10 shadow-xl relative overflow-hidden"
+                      className="rounded-3xl bg-white border border-[#BAE6FD] p-5 sm:p-6 lg:p-7 shadow-xl relative overflow-hidden"
                     >
-                      {/* Top Bar with Badge */}
-                      <div className="flex items-center justify-between pb-6 border-b border-[#F2F4F7]">
-                        <div className="flex items-center gap-3">
-                          <div className={`w-12 h-12 rounded-2xl ${current.iconBg} border flex items-center justify-center shadow-xs`}>
-                            {current.icon}
+                      {/* Industry Hero Visual Container with Overlaid Sector Content */}
+                      <div className="relative rounded-2xl overflow-hidden border border-[#BAE6FD] bg-[#06131F] mb-5 shadow-xs">
+                        <Image
+                          src={current.image}
+                          alt={current.imageAlt}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 66vw"
+                          className="object-cover object-center"
+                          priority={currentIndex === 0}
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-gradient-to-r from-[#06131F]/95 via-[#06131F]/85 to-[#06131F]/55 pointer-events-none"
+                        />
+
+                        <div className="relative z-10 p-5 sm:p-7 space-y-4">
+                          {/* Top Bar with Icon, Tag & Title */}
+                          <div className="flex items-center gap-3.5 pb-4 border-b border-white/15">
+                            <div className="w-11 h-11 rounded-2xl bg-white border border-white/30 flex items-center justify-center shadow-xs shrink-0">
+                              {current.icon}
+                            </div>
+                            <div>
+                              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#A5F3FC] block">
+                                {current.tag}
+                              </span>
+                              <h3 className="text-xl sm:text-2xl font-bold font-display text-white leading-tight">
+                                {current.title}
+                              </h3>
+                            </div>
                           </div>
-                          <div>
-                            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7]">
-                              {current.tag}
-                            </span>
-                            <h3 className="text-xl sm:text-2xl font-bold font-display text-[#101828]">
-                              {current.title}
-                            </h3>
+
+                          {/* Subtitle, Impact & Architecture Tools */}
+                          <div className="space-y-3 max-w-2xl">
+                            <h4 className="text-base sm:text-lg font-bold text-white font-display leading-snug">
+                              {current.subtitle}
+                            </h4>
+                            <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-body">
+                              {current.impact}
+                            </p>
+
+                            {/* Real-Color Integrated Tech Tools */}
+                            <div className="flex flex-wrap items-center gap-2 pt-1">
+                              <span className="text-[11px] font-mono font-semibold text-[#A5F3FC] uppercase tracking-wider mr-1">
+                                Architecture Powered By:
+                              </span>
+                              {current.tools.map((tool, tIdx) => (
+                                <span
+                                  key={tIdx}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/95 border border-white/30 text-xs font-semibold text-[#101828] shadow-2xs"
+                                >
+                                  {tool.logo}
+                                  <span>{tool.name}</span>
+                                </span>
+                              ))}
+                            </div>
                           </div>
                         </div>
-
-
                       </div>
 
-                      {/* Subtitle & Impact */}
-                      <div className="py-6 space-y-3">
-                        <h4 className="text-lg font-bold text-[#101828] font-display">
-                          {current.subtitle}
-                        </h4>
-                        <p className="text-sm text-[#475467] leading-relaxed font-body">
-                          {current.impact}
-                        </p>
-
-                        {/* Real-Color Integrated Tech Tools */}
-                        <div className="flex flex-wrap items-center gap-2 pt-2">
-                          <span className="text-xs font-mono font-semibold text-[#667085] uppercase tracking-wider mr-1">
-                            Architecture Powered By:
-                          </span>
-                          {current.tools.map((tool, tIdx) => (
-                            <span
-                              key={tIdx}
-                              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#F9FAFB] border border-[#EAECF0] hover:border-[#BAE6FD] text-xs font-semibold text-[#344054] shadow-2xs transition-colors"
-                            >
-                              {tool.logo}
-                              <span>{tool.name}</span>
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Quantified Metrics Grid */}
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 pb-6">
+                      {/* Quantified Metrics Grid (Below Image) */}
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pb-5">
                         {current.kpis.map((kpi, idx) => (
                           <div
                             key={idx}
@@ -305,7 +332,7 @@ export default function Interactive3DCarousel() {
                       </div>
 
                       {/* Action Footer */}
-                      <div className="pt-6 border-t border-[#F2F4F7] flex flex-col sm:flex-row items-center justify-between gap-4">
+                      <div className="pt-5 border-t border-[#F2F4F7] flex flex-col sm:flex-row items-center justify-between gap-4">
                         <Link
                           href={current.link}
                           className="inline-flex items-center gap-2 text-sm font-semibold text-[#0284C7] hover:text-[#0369A1] transition-colors"
@@ -339,7 +366,7 @@ export default function Interactive3DCarousel() {
                   <button
                     key={item.id}
                     onClick={() => handleMenuClick(idx)}
-                    className={`w-full text-left p-4 rounded-2xl transition-all flex items-center justify-between border relative overflow-hidden cursor-pointer ${isActive
+                    className={`group w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 border relative overflow-hidden cursor-pointer ${isActive
                         ? 'bg-white border-[#0284C7] shadow-md scale-102 ring-2 ring-[#0284C7]/15'
                         : 'bg-white/60 hover:bg-white border-[#BAE6FD] hover:border-[#0284C7] text-[#475467]'
                       }`}
@@ -355,13 +382,24 @@ export default function Interactive3DCarousel() {
                       />
                     )}
 
-                    <div className="flex items-center gap-3">
-                      <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors border ${isActive ? item.iconBg : 'bg-[#F2F4F7] border-[#EAECF0]'
-                        }`}>
-                        {item.icon}
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div
+                        className={`relative w-14 h-11 rounded-xl overflow-hidden shrink-0 border transition-all ${
+                          isActive
+                            ? 'border-[#0284C7] ring-1 ring-[#0284C7]/25'
+                            : 'border-[#EAECF0] group-hover:border-[#BAE6FD]'
+                        }`}
+                      >
+                        <Image
+                          src={item.image}
+                          alt={item.imageAlt}
+                          fill
+                          sizes="56px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
                       </div>
-                      <div>
-                        <span className="text-sm font-bold text-[#101828] font-display block">
+                      <div className="min-w-0">
+                        <span className="text-sm font-bold text-[#101828] font-display block truncate">
                           {item.title.split('&')[0]}
                         </span>
                         <span className="text-xs text-[#667085] line-clamp-1">

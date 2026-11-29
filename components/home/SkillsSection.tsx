@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { getSkillCardTheme } from '@/constants/colors';
 
 const PowerBiLogo = () => (
   <svg className="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none">
@@ -169,49 +170,67 @@ export default function SkillsSection() {
 
         {/* Skills Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {skillsCatalog.map((item, idx) => (
-            <div
-              key={idx}
-              data-aos="fade-up"
-              data-aos-delay={idx * 100}
-              className="p-8 rounded-3xl bg-white border border-[#BAE6FD] shadow-xs hover:shadow-xl hover:border-[#0284C7] transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className={`w-12 h-12 rounded-2xl ${item.iconBg} border flex items-center justify-center shadow-2xs`}>
-                    {item.icon}
-                  </div>
-                  <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${item.badgeColor}`}>
-                    {item.level}
-                  </span>
-                </div>
+          {skillsCatalog.map((item, idx) => {
+            const theme = getSkillCardTheme(idx);
 
-                <h3 className="text-xl font-bold font-display text-[#101828] mb-4">
-                  {item.category}
-                </h3>
-
-                <ul className="space-y-2.5">
-                  {item.skills.map((skill, sIdx) => (
-                    <li key={sIdx} className="flex items-center gap-2.5 text-xs text-[#344054] font-body">
-                      <CheckCircle2 className="w-4 h-4 text-[#12B76A] shrink-0" />
-                      <span>{skill}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-8 pt-5 border-t border-[#F2F4F7] flex items-center justify-between">
-                <span className="text-xs text-[#667085] font-body">Production Ready</span>
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0284C7] hover:text-[#0369A1] transition-colors"
+            return (
+              <div
+                key={idx}
+                data-aos="fade-up"
+                data-aos-delay={idx * 100}
+                className="flex"
+              >
+                <div
+                  className={`group w-full p-8 rounded-3xl border transition-all duration-300 flex flex-col justify-between ${theme.container}`}
                 >
-                  <span>Consult on this skill</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                  <div aria-hidden className={theme.ambientGlow} />
+
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-6">
+                      <div
+                        className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-2xs ${
+                          theme.useItemIconBg ? `${item.iconBg} ${theme.iconContainer}` : theme.iconContainer
+                        }`}
+                      >
+                        {item.icon}
+                      </div>
+                      <span
+                        className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
+                          theme.useItemBadgeColor ? `${item.badgeColor} ${theme.badge}` : theme.badge
+                        }`}
+                      >
+                        {item.level}
+                      </span>
+                    </div>
+
+                    <h3 className={`text-xl font-bold font-display mb-4 ${theme.title}`}>
+                      {item.category}
+                    </h3>
+
+                    <ul className="space-y-2.5">
+                      {item.skills.map((skill, sIdx) => (
+                        <li key={sIdx} className={`flex items-center gap-2.5 text-xs font-body ${theme.skillText}`}>
+                          <CheckCircle2 className={`w-4 h-4 shrink-0 ${theme.checkIcon}`} />
+                          <span>{skill}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className={`relative z-10 mt-8 pt-5 border-t flex items-center justify-between ${theme.footerDivider}`}>
+                    <span className={`text-xs font-body ${theme.footerLabel}`}>Production Ready</span>
+                    <Link
+                      href="/contact"
+                      className={`inline-flex items-center gap-1 text-xs font-semibold ${theme.ctaLink}`}
+                    >
+                      <span>Consult on this skill</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

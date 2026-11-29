@@ -21,6 +21,7 @@ import {
 import { servicesData } from '@/data/services';
 import { Service } from '@/lib/types';
 import { getServiceLogo, getTechToolLogo } from '@/components/shared/BrandLogos';
+import { ENTERPRISE_SERVICE_CARD_THEME } from '@/constants/colors';
 
 interface StackedServiceCardProps {
   service: Service;
@@ -72,41 +73,41 @@ function StackedServiceCard({
           top: topOffset,
           zIndex: 10 + idx,
         }}
-        className={`pointer-events-auto will-change-transform relative w-full max-w-6xl rounded-3xl sm:rounded-[36px] p-6 sm:p-9 lg:p-11 border shadow-[0_-12px_36px_rgba(2,132,199,0.06),0_24px_60px_rgba(16,24,40,0.12)] transition-colors overflow-hidden ${isFlagship
-            ? 'bg-gradient-to-br from-white via-white to-[#F0F9FF] border-[#0284C7]/40 ring-1 ring-[#0284C7]/20'
-            : 'bg-white border-[#BAE6FD]'
+        className={`pointer-events-auto will-change-transform relative w-full max-w-6xl rounded-3xl sm:rounded-[36px] p-6 sm:p-9 lg:p-11 border transition-colors overflow-hidden ${ENTERPRISE_SERVICE_CARD_THEME.cardBase} ${isFlagship
+          ? ENTERPRISE_SERVICE_CARD_THEME.flagshipBorder
+          : ENTERPRISE_SERVICE_CARD_THEME.defaultBorder
           }`}
       >
         {/* Soft shadow overlay when the card is placed under subsequent cards */}
         <motion.div
           style={{ opacity: shouldReduceMotion ? 0 : dimOpacity }}
-          className="pointer-events-none absolute inset-0 bg-[#080B14]/40 rounded-3xl sm:rounded-[36px] z-30 transition-opacity"
+          className={`pointer-events-none absolute inset-0 rounded-3xl sm:rounded-[36px] z-30 transition-opacity ${ENTERPRISE_SERVICE_CARD_THEME.dimOverlay}`}
         />
 
         {/* Ambient Radial Corner Glow */}
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 bg-[#0284C7]/10 blur-3xl rounded-full"
+          className={`pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full ${ENTERPRISE_SERVICE_CARD_THEME.ambientGlow}`}
         />
 
         {/* Card Header Row: Service Number, Logo, Category & Metric */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#F2F4F7]">
+        <div className={`relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 border-b ${ENTERPRISE_SERVICE_CARD_THEME.headerDivider}`}>
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-[#F0F9FF] border border-[#BAE6FD] flex items-center justify-center shadow-2xs shrink-0">
+            <div className={`w-12 h-12 rounded-2xl border flex items-center justify-center shadow-xs shrink-0 ${ENTERPRISE_SERVICE_CARD_THEME.iconBox}`}>
               {getServiceLogo(service.slug, 'w-7 h-7')}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs font-bold text-[#0284C7] uppercase tracking-wider">
+                <span className={`font-mono text-xs font-bold uppercase tracking-wider ${ENTERPRISE_SERVICE_CARD_THEME.eyebrow}`}>
                   SERVICE 0{idx + 1} / 0{total}
                 </span>
                 {isFlagship && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F0F9FF] text-[#0369A1] border border-[#BAE6FD] text-[11px] font-mono font-bold">
-                    <Sparkles className="w-3 h-3 text-[#0284C7]" /> FLAGSHIP
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-mono font-bold ${ENTERPRISE_SERVICE_CARD_THEME.flagshipBadge}`}>
+                    <Sparkles className={`w-3 h-3 ${ENTERPRISE_SERVICE_CARD_THEME.flagshipIcon}`} /> FLAGSHIP
                   </span>
                 )}
               </div>
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold font-display text-[#101828] mt-0.5">
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold font-display text-white mt-0.5">
                 {service.title}
               </h3>
             </div>
@@ -118,26 +119,26 @@ function StackedServiceCard({
           {/* Left Column: Narrative, Subhead & Key Deliverables (7 Cols) */}
           <div className="lg:col-span-7 flex flex-col justify-between text-left space-y-5">
             <div>
-              <h4 className="text-base sm:text-lg font-bold font-display text-[#101828] leading-snug">
+              <h4 className="text-base sm:text-lg font-bold font-display text-white leading-snug">
                 {service.heroHeadline}
               </h4>
-              <p className="text-xs sm:text-sm text-[#475467] font-body mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/85 font-body mt-2 leading-relaxed">
                 {service.heroSubhead || service.shortDescription}
               </p>
 
               {/* Key Deliverables */}
               <div className="mt-5 space-y-2.5">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0284C7] block">
+                <span className={`text-[11px] font-mono font-bold uppercase tracking-wider block ${ENTERPRISE_SERVICE_CARD_THEME.sectionLabel}`}>
                   Core Architectural Deliverables
                 </span>
                 {service.deliverables.slice(0, 3).map((del, dIdx) => (
                   <div
                     key={dIdx}
-                    className="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F9FAFB] border border-[#EAECF0] text-xs text-[#344054] font-body"
+                    className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-xs font-body ${ENTERPRISE_SERVICE_CARD_THEME.deliverableCard}`}
                   >
-                    <Check className="w-4 h-4 text-[#12B76A] shrink-0 mt-0.5" />
+                    <Check className={`w-4 h-4 shrink-0 mt-0.5 ${ENTERPRISE_SERVICE_CARD_THEME.deliverableCheck}`} />
                     <span className="leading-relaxed">
-                      <strong className="text-[#101828] font-semibold">{del.title}:</strong>{' '}
+                      <strong className="text-white font-semibold">{del.title}:</strong>{' '}
                       {del.description}
                     </span>
                   </div>
@@ -146,17 +147,17 @@ function StackedServiceCard({
             </div>
 
             {/* Bottom Actions Row */}
-            <div className="pt-4 flex flex-wrap items-center gap-3.5 border-t border-[#F2F4F7]">
+            <div className={`pt-4 flex flex-wrap items-center gap-3.5 border-t ${ENTERPRISE_SERVICE_CARD_THEME.footerDivider}`}>
               <Link
                 href={`/services/${service.slug}`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-semibold shadow-xs hover:shadow-md transition-all group"
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-semibold shadow-xs hover:shadow-md transition-all group ${ENTERPRISE_SERVICE_CARD_THEME.primaryCta}`}
               >
                 <span>View Full Specifications</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl border border-[#D0D5DD] bg-white hover:bg-[#F9FAFB] text-[#344054] text-xs sm:text-sm font-semibold transition-all"
+                className={`inline-flex items-center gap-1.5 px-5 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all ${ENTERPRISE_SERVICE_CARD_THEME.secondaryCta}`}
               >
                 <span>Request Zero-Cost Discovery</span>
               </Link>
@@ -164,20 +165,20 @@ function StackedServiceCard({
           </div>
 
           {/* Right Column: Technical Blueprint Panel (5 Cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-[#F8FAFC] border border-[#BAE6FD]/80 text-[#101828] shadow-inner space-y-5">
+          <div className={`lg:col-span-5 flex flex-col justify-between p-6 sm:p-7 rounded-2xl border shadow-inner space-y-5 ${ENTERPRISE_SERVICE_CARD_THEME.blueprintPanel}`}>
             {/* Tech Stack Blueprint Chips */}
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#344054]">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-white/90">
                   Certified Tech Stack
                 </span>
-                <span className="text-[11px] text-[#0284C7] font-semibold">Production Ready</span>
+                <span className={`text-[11px] font-semibold ${ENTERPRISE_SERVICE_CARD_THEME.blueprintBadge}`}>Production Ready</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {service.techStack.map((tool, tIdx) => (
                   <div
                     key={tIdx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-[#D0D5DD] text-xs font-semibold text-[#344054] shadow-2xs hover:border-[#0284C7] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 border border-white/30 text-xs font-semibold text-[#101828] shadow-2xs hover:bg-white transition-colors"
                   >
                     {getTechToolLogo(tool, 'w-3.5 h-3.5')}
                     <span>{tool}</span>
@@ -188,17 +189,17 @@ function StackedServiceCard({
 
             {/* 4-Step Pipeline Flow */}
             {service.pipelineSteps && service.pipelineSteps.length > 0 && (
-              <div className="pt-3 border-t border-[#EAECF0]">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#344054] block mb-2.5">
+              <div className={`pt-3 border-t ${ENTERPRISE_SERVICE_CARD_THEME.footerDivider}`}>
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-white/90 block mb-2.5">
                   Turnkey Sprint Pipeline
                 </span>
                 <div className="space-y-2">
                   {service.pipelineSteps.slice(0, 4).map((pipe, pIdx) => (
-                    <div key={pIdx} className="flex items-center gap-2.5 text-xs text-[#475467]">
-                      <span className="w-5 h-5 rounded-full bg-[#E0F2FE] text-[#0284C7] font-mono font-bold text-[10px] flex items-center justify-center shrink-0">
+                    <div key={pIdx} className="flex items-center gap-2.5 text-xs text-white/90">
+                      <span className={`w-5 h-5 rounded-full border font-mono font-bold text-[10px] flex items-center justify-center shrink-0 ${ENTERPRISE_SERVICE_CARD_THEME.stepCircle}`}>
                         {pipe.step}
                       </span>
-                      <span className="font-semibold text-[#101828] truncate">{pipe.title}</span>
+                      <span className="font-semibold text-white truncate">{pipe.title}</span>
                     </div>
                   ))}
                 </div>
@@ -206,12 +207,12 @@ function StackedServiceCard({
             )}
 
             {/* SLA & Security Trust Badges */}
-            <div className="pt-3 border-t border-[#EAECF0] flex items-center justify-between text-xs text-[#667085]">
-              <span className="flex items-center gap-1 text-[#027A48] font-medium">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#12B76A]" /> 100% NDA Protected
+            <div className={`pt-3 border-t flex items-center justify-between text-xs text-white/85 ${ENTERPRISE_SERVICE_CARD_THEME.footerDivider}`}>
+              <span className={`flex items-center gap-1 font-medium ${ENTERPRISE_SERVICE_CARD_THEME.trustPositive}`}>
+                <ShieldCheck className={`w-3.5 h-3.5 ${ENTERPRISE_SERVICE_CARD_THEME.trustPositive}`} /> 100% NDA Protected
               </span>
-              <span className="flex items-center gap-1 font-medium">
-                <Clock className="w-3.5 h-3.5 text-[#0284C7]" /> &lt;21 Days Deployment
+              <span className="flex items-center gap-1 font-medium text-white/90">
+                <Clock className={`w-3.5 h-3.5 ${ENTERPRISE_SERVICE_CARD_THEME.trustClockIcon}`} /> &lt;21 Days Deployment
               </span>
             </div>
           </div>

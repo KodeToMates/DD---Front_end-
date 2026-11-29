@@ -1,5 +1,34 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-card-teal-bg: var(--card-teal-bg);
+  --color-card-teal-surface: var(--card-teal-surface);
+  --color-card-teal-overlay: var(--card-teal-overlay);
+  --color-card-teal-text: var(--card-teal-text);
+  --color-card-teal-text-muted: var(--card-teal-text-muted);
+  --color-card-teal-border: var(--card-teal-border);
+  --color-card-teal-border-flagship: var(--card-teal-border-flagship);
+  --color-card-teal-border-hover: var(--card-teal-border-hover);
+  --color-card-teal-divider: var(--card-teal-divider);
+  --color-card-teal-accent: var(--card-teal-accent);
+  --color-card-teal-accent-bright: var(--card-teal-accent-bright);
+  --color-card-teal-check: var(--card-teal-check);
+  --color-card-teal-hover-bg: var(--card-teal-hover-bg);
+  --shadow-card-teal: var(--card-teal-shadow);
+
+  --color-card-light-bg: var(--card-light-bg);
+  --color-card-light-badge-bg: var(--card-light-badge-bg);
+  --color-card-light-border: var(--card-light-border);
+  --color-card-light-border-hover: var(--card-light-border-hover);
+  --color-card-light-divider: var(--card-light-divider);
+  --color-card-light-heading: var(--card-light-heading);
+  --color-card-light-body: var(--card-light-body);
+  --color-card-light-muted: var(--card-light-muted);
+  --color-card-light-check: var(--card-light-check);
+  --color-card-light-link: var(--card-light-link);
+  --color-card-light-link-hover: var(--card-light-link-hover);
+}
+
 @layer base {
   :root {
     --font-space: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -27,6 +56,35 @@
     --color-gray-700: #344054;
     --color-gray-800: #1D2939;
     --color-gray-900: #101828;
+
+    /* Shared Enterprise Card Theme: Teal (ServicesMatrix / Alternating Skills) */
+    --card-teal-bg: #087E8B;
+    --card-teal-surface: #065E68;
+    --card-teal-overlay: #041F24;
+    --card-teal-text: #FFFFFF;
+    --card-teal-text-muted: rgba(255, 255, 255, 0.85);
+    --card-teal-border: rgba(255, 255, 255, 0.2);
+    --card-teal-border-flagship: rgba(255, 255, 255, 0.35);
+    --card-teal-border-hover: rgba(255, 255, 255, 0.45);
+    --card-teal-divider: rgba(255, 255, 255, 0.15);
+    --card-teal-accent: #A5F3FC;
+    --card-teal-accent-bright: #67E8F9;
+    --card-teal-check: #6EE7B7;
+    --card-teal-hover-bg: #ECFEFF;
+    --card-teal-shadow: 0 -12px 36px rgba(8, 126, 139, 0.16), 0 24px 60px rgba(8, 25, 36, 0.22);
+
+    /* Shared Enterprise Card Theme: Light (Existing Skills Card) */
+    --card-light-bg: #FFFFFF;
+    --card-light-badge-bg: #F0F9FF;
+    --card-light-border: #BAE6FD;
+    --card-light-border-hover: #0284C7;
+    --card-light-divider: #F2F4F7;
+    --card-light-heading: #101828;
+    --card-light-body: #344054;
+    --card-light-muted: #667085;
+    --card-light-check: #12B76A;
+    --card-light-link: #0284C7;
+    --card-light-link-hover: #0369A1;
   }
 
   html.lenis, html.lenis body {
