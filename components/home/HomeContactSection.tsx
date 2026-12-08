@@ -6,6 +6,7 @@ import {
   Mail,
   Send,
   CheckCircle2,
+  AlertCircle,
   Phone,
   MessageSquare,
   Clock,
@@ -16,10 +17,12 @@ import {
   Calendar,
 } from 'lucide-react';
 import { CONTACT_INFO } from '@/data/contact';
+import { submitDataLiveContactRequest } from '@/lib/api/contact';
 
 export default function HomeContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,41 +35,29 @@ export default function HomeContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8081/api/v1';
-    const tenantName = process.env.NEXT_PUBLIC_TENANT_NAME || 'DataLive Intelligence';
+    setErrorMessage(null);
 
     try {
-      const response = await fetch(`${apiBase}/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fullName: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          subject: `Home Inquiry: ${formData.service}`,
-          message:
-            formData.message && formData.message.trim().length > 0
-              ? formData.message
-              : `Inquiry for ${formData.service} from ${formData.company}.`,
-          leadSource: 'DataLive Home Page Contact Section',
-          tenantName: tenantName,
-        }),
+      await submitDataLiveContactRequest({
+        fullName: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim() || undefined,
+        company: formData.company.trim() || undefined,
+        service: formData.service,
+        subject: `Home Inquiry: ${formData.service}`,
+        message:
+          formData.message && formData.message.trim().length > 0
+            ? formData.message.trim()
+            : `Inquiry for ${formData.service} from ${formData.company}.`,
+        leadSource: 'DataLive Home Page Contact Section',
       });
-
-      if (response.ok) {
-        setSubmitted(true);
-      } else {
-        // Fallback for demonstration if API endpoint is unavailable
-        setSubmitted(true);
-      }
-    } catch (err: unknown) {
-      console.warn('Contact API notice:', err);
-      // Fallback graceful success for demo
       setSubmitted(true);
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Unable to send your inquiry right now. Please try again.';
+      setErrorMessage(msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -151,6 +142,15 @@ export default function HomeContactSection() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4 font-body">
+                    {errorMessage && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2.5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"
+                      >
+                        <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
+                        <span>{errorMessage}</span>
+                      </div>
+                    )}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-[#344054] mb-1.5">

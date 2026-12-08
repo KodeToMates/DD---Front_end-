@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Calendar, MessageSquare, Mail, Phone, MapPin, Clock, ShieldCheck, CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import { Calendar, MessageSquare, Mail, Phone, MapPin, Clock, ShieldCheck, CheckCircle2, AlertCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/layout/WhatsAppButton';
 import { CONTACT_INFO } from '@/data/contact';
 import FaqSection from '@/components/shared/FaqSection';
+import { submitDataLiveContactRequest } from '@/lib/api/contact';
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -26,40 +27,28 @@ export default function ContactPage() {
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8081/api/v1';
-    const tenantName = process.env.NEXT_PUBLIC_TENANT_NAME || 'DataLive Intelligence';
-
     try {
-      const response = await fetch(`${apiBase}/contact`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fullName: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          company: formData.company,
-          subject: `${formData.service} (${formData.industry})`,
-          message:
-            formData.message && formData.message.trim().length > 0
-              ? formData.message
-              : `Inquiry for ${formData.service} in ${formData.industry} vertical.`,
-          leadSource: 'DataLive Website (/contact)',
-          tenantName: tenantName,
-        }),
+      await submitDataLiveContactRequest({
+        fullName: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim() || undefined,
+        company: formData.company.trim() || undefined,
+        industry: formData.industry,
+        service: formData.service,
+        subject: `${formData.service} (${formData.industry})`,
+        message:
+          formData.message && formData.message.trim().length > 0
+            ? formData.message.trim()
+            : `Inquiry for ${formData.service} in ${formData.industry} vertical.`,
+        leadSource: 'DataLive Website (/contact)',
       });
-
-      if (response.ok) {
-        setSubmitted(true);
-      } else {
-        const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.message || 'Failed to submit contact request');
-      }
-    } catch (err: unknown) {
-      console.warn('API submission notice:', err);
-      // Fallback graceful success for demo if backend is offline or unreachable
       setSubmitted(true);
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Failed to submit contact request. Please try again.';
+      setErrorMessage(msg);
     } finally {
       setIsSubmitting(false);
     }
@@ -176,6 +165,15 @@ export default function ContactPage() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4 font-body">
+                    {errorMessage && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2.5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-medium"
+                      >
+                        <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
+                        <span>{errorMessage}</span>
+                      </div>
+                    )}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-semibold text-[#344054] mb-1.5">
